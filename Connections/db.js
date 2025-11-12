@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
+require("dotenv").config();
 
-mongoose
-  .connect("mongodb://localhost:27017/Books_Catalog")
-  .then(() => {
-    console.log("Connection Established");
-  })
-  .catch((err) => {
-    console.log(`Error while establishing connection: ${err}`);
-  });
+const mongoURI = process.env.MONGO_URI;
+
+mongoose.connect(mongoURI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log("✅ MongoDB connected successfully"))
+.catch((err) => console.error("❌ Error while establishing connection:", err));
